@@ -3,7 +3,7 @@ name: jobs test
 
 on: 
     workflow_run:
-       workflows: [validate]
+       workflows: [validate workflow]
        types:
         - completed
 
