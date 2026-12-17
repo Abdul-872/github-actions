@@ -1,7 +1,11 @@
 
 name: jobs test
 
-on: push
+on: 
+    workflow_run:
+       workflows: [validate]
+       types:
+        - completed
 
 jobs:
 
