@@ -1,27 +1,52 @@
-name: jobs test
-on: push
-jobs:
-    validate_html-jobs:
-        runs-on: windows-latest
-        steps:
-            - name: "get-repo-code"
-              uses: actions/checkout@v4
-            - name: "validate-html file"
-              run: Test-Path index.html -PathType Leaf 
-    validate_js-jobs:
-        runs-on: windows-latest
-        steps:
-            - name: "get-repo-code"
-              uses: actions/checkout@v4
-            - name: "validate-js file"
-              run: Test-Path script.js -PathType Leaf 
-    validate_code-jobs:
-        # needs: [validate_html-jobs, validate_js-jobs]
-        runs-on: windows-latest
-        steps:
-            - name: "get-repo-code"
-              uses: actions/checkout@v4
-            - name: "validate-code file"
-              run: node --check script.js
 
-            
+name: jobs test
+
+on: push
+
+jobs:
+
+  validate_html-jobs:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get Repository Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate HTML File
+        run: |
+          if (!(Test-Path "index.html" -PathType Leaf)) {
+            throw "HTML file not found"
+          }
+
+      - name: Install HTMLHint
+        run: npx --yes htmlhint index.html
+
+  validate_js-jobs:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get Repository Code
+        uses: actions/checkout@v4
+
+      - name: Validate JS File
+        run: |
+          if (!(Test-Path "script.js" -PathType Leaf)) {
+            throw "JavaScript file not found"
+          }
+
+  validate_code-jobs:
+    needs: [validate_html-jobs, validate_js-jobs]
+
+    runs-on: windows-latest
+
+    steps:
+      - name: Get Repository Code
+        uses: actions/checkout@v4
+
+      - name: Validate JavaScript Syntax
+        run: node --check script.js
