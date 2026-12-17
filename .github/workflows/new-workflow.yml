@@ -1,0 +1,13 @@
+name: new Workflow
+on: push
+jobs:
+    hello-jobs:
+        runs-on: windows-latest
+        steps:
+            - name: "welcome"
+              run: write-output "hello world"
+    bye-jobs:
+        runs-on: windows-latest 
+        steps:
+            - name: "bye"
+              run: write-output "bye world"       
