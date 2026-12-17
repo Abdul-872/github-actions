@@ -4,7 +4,7 @@ jobs:
   first_jobs:
     runs-on: windows-2022
     steps:
-      -name: hello github Action
-        run: echo "Hello this is my first Github worlflow Action"
-      -name: By Github Action
-        run: echo "BY Github Action"
+      - name: hello GitHub Action
+        run: write-output "Hello, this is my first GitHub workflow action"
+      - name: By GitHub Action
+        run: write-output "BY Github Action"
