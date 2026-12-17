@@ -1,0 +1,10 @@
+name: My sec Workflow
+on: workflow_dispatch
+jobs:
+  first-jobs:
+    runs-on: windows-latest
+    steps:
+      - name: Hello GitHub Action
+        run: write-Output "This is my Sec workflow Action"
+      - name: By GitHub Action
+        run: write-Output "By GitHub Action"
