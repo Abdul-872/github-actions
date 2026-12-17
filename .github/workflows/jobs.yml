@@ -22,6 +22,6 @@ jobs:
             - name: "get-repo-code"
               uses: actions/checkout@v4
             - name: "validate-code file"
-              run: node --checks script.js
+              run: node --check script.js
 
             
