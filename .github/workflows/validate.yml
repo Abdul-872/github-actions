@@ -1,5 +1,5 @@
 name: validate workflow
-on: workflow_dispatch
+on: push
 jobs:
     validate-jobs:
         runs-on: windows-latest
