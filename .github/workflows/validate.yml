@@ -1,0 +1,12 @@
+name: validate workflow
+on: push
+jobs:
+    validate-jobs:
+        runs-on: windows-latest
+        steps:
+            - name: "get-repo-code"
+              uses: actions/checkout@v3
+            - name: "validate-html script"
+              run: test -f index.html
+            - name: "validate-js script"
+              run: test -f script.js

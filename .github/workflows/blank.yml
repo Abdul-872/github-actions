@@ -1,0 +1,10 @@
+name: first_workflow
+on: workflow_dispatch
+jobs:
+  first_jobs:
+    runs-on: windows-2022
+    steps:
+      - name: hello GitHub Action
+        run: write-output "Hello, this is my first GitHub workflow action"
+      - name: By GitHub Action
+        run: write-output "BY Github Action"
