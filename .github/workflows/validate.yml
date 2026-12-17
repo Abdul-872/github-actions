@@ -7,6 +7,6 @@ jobs:
             - name: "get-repo-code"
               uses: actions/checkout@v3
             - name: "validate-html script"
-              run: test -f index.html
+              run: Test-Path index.html -PathType Leaf
             - name: "validate-js script"
-              run: test -f script.js
+              run: Test-Path script.js -PathType Leaf
