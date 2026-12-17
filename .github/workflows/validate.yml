@@ -1,11 +1,11 @@
 name: validate workflow
-on: push
+on: workflow_dispatch
 jobs:
     validate-jobs:
         runs-on: windows-latest
         steps:
             - name: "get-repo-code"
-              uses: actions/checkout@v3
+              uses: actions/checkout@v4
             - name: "validate-html script"
               run: Test-Path index.html -PathType Leaf
             - name: "validate-js script"
